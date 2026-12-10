@@ -29,7 +29,7 @@ CREATE TABLE public.emprestimos (
 	id INT PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
 	livro_id INT NOT NULL,
 	cliente_id INT NOT NULL,
-	devolver_ate DATE NOT NULL DEFAULT (current_date + INTERVAL '7 days')::DATE,
+	devolver_ate DATE NOT NULL DEFAULT (now() AT TIME ZONE 'America/Sao_Paulo')::DATE + 7,
 	devolvido_em TIMESTAMPTZ,
 	criado_em TIMESTAMPTZ NOT NULL DEFAULT now(),
 	atualizado_em TIMESTAMPTZ NOT NULL DEFAULT now(),
