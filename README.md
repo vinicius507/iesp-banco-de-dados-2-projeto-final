@@ -1,4 +1,4 @@
-# Banco de Dados 2 — Projeto Final
+# Banco de Dados 2: Projeto Final
 
 Base relacional de uma biblioteca (autores, livros, clientes e empréstimos) e
 uma modelagem dimensional em esquema estrela para análise dos empréstimos.
