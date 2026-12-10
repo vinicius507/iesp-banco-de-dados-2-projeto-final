@@ -47,12 +47,12 @@ WITH
 			em.livro_id,
 			em.cliente_id,
 			em.devolver_ate,
-			(em.criado_em AT TIME ZONE 'America/Sao_Paulo')::DATE		AS dt_emp,
-			(em.devolvido_em AT TIME ZONE 'America/Sao_Paulo')::DATE	AS dt_dev,
+			(em.criado_em AT TIME ZONE 'America/Recife')::DATE		AS dt_emp,
+			(em.devolvido_em AT TIME ZONE 'America/Recife')::DATE	AS dt_dev,
 			coalesce(
-				(em.devolvido_em AT TIME ZONE 'America/Sao_Paulo')::DATE,
-				(now() AT TIME ZONE 'America/Sao_Paulo')::DATE
-			)															AS dt_ref
+				(em.devolvido_em AT TIME ZONE 'America/Recife')::DATE,
+				(now() AT TIME ZONE 'America/Recife')::DATE
+			)														AS dt_ref
 		FROM public.emprestimos AS em
 	)
 

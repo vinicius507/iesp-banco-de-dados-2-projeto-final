@@ -210,7 +210,7 @@ BEGIN
 				v_livro,
 				v_clientes[1 + floor(power(random(), 1.2) * array_length(v_clientes, 1))::INT],
 				v_inicio,
-				(v_inicio AT TIME ZONE 'America/Sao_Paulo')::DATE + 7,
+				(v_inicio AT TIME ZONE 'America/Recife')::DATE + 7,
 				v_fim
 			);
 
