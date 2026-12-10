@@ -91,10 +91,10 @@ ON dw.fato_emprestimos (data_emprestimo);
 CREATE PROCEDURE dw.pr_carregar_dw()
 LANGUAGE plpgsql AS $$
 BEGIN
-	REFRESH MATERIALIZED VIEW dw.dim_data;
-	REFRESH MATERIALIZED VIEW dw.dim_livro;
-	REFRESH MATERIALIZED VIEW dw.dim_cliente;
-	REFRESH MATERIALIZED VIEW dw.fato_emprestimos;
+	REFRESH MATERIALIZED VIEW CONCURRENTLY dw.dim_data;
+	REFRESH MATERIALIZED VIEW CONCURRENTLY dw.dim_livro;
+	REFRESH MATERIALIZED VIEW CONCURRENTLY dw.dim_cliente;
+	REFRESH MATERIALIZED VIEW CONCURRENTLY dw.fato_emprestimos;
 
 	ANALYZE dw.fato_emprestimos;
 END;
